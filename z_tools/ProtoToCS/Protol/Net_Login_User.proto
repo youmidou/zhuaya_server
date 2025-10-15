@@ -1,0 +1,12 @@
+syntax = "proto3";
+package Pb;
+option go_package = "./pb";
+
+//登录用户
+message Base_Login_User_LoginUserInfo
+{
+  string UserId = 1;//用户Id
+  string UserName = 2;//用户名字
+  string Platform = 3;//
+  string Credential = 4;
+}

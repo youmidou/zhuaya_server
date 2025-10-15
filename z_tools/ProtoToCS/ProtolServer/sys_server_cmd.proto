@@ -1,0 +1,52 @@
+syntax = "proto3";
+option go_package = "./pbs";
+package pbs;
+//sys_server_cmd
+
+enum PacketType {
+    Net_Ide=0;//未知消息
+    Net_ReceiveMsg =1;//收到消息
+    Net_Disconnect_Notice=2;//网络断线通知
+}
+
+//进程服务器
+enum ServerId {
+  ServerIdle=0;
+  login=2;
+  Gateway =1;
+  Global=3;//大厅服务器
+  DataAccess=4;
+  GameWorld=5;//场景服务器
+  Cross=6;
+  Chat=7;
+}
+//服务Id
+enum SvcId {
+  IdleSvc=0;
+  GatewaySvc =1;
+  GlobalSvc=3;//大厅服务器
+  DataAccessSvc=4;
+  GameWorldSvc=5;//场景服务器
+  CrossSvc=6;
+  ChatSvc=7;
+}
+enum Cmd {
+  CmdIdle = 0; //空置占位没用 
+  //Error = 2001000;
+  //xxx 1001  msgid /1000
+  DataAccess_Lobby_CreateUser=1;//创建用户
+  DataAccess_Lobby_DeleteUser=2;//删除用户
+  DataAccess_Lobby_InitUser=3;//初始化用户
+  DataAccess_Lobby_SaveUser=4;//保存用户
+
+  DataAccess_Room_CreateRole =301;//创建角色
+  DataAccess_Room_DeleteRole =302;//删除角色
+  DataAccess_Room_InitRole =303;//初始化角色
+  DataAccess_Room_SaveRole =304;//保存角色
+
+
+  Room_Room_EnterRoom =1000;
+  Room_Room_LeaveRoom =1002;
+
+}
+

@@ -1,0 +1,22 @@
+syntax = "proto3";
+option go_package = "./pbs";
+package pbs;
+/*
+  内部访问数据库
+
+*/
+message Net_DataAccess_Lobby_CreateUserReq {
+  string NetId = 1;//也是 IPAddress地址
+
+}
+message Net_DataAccess_Lobby_CreateUserRet {
+  string GateCid = 1;//也是 IPAddress地址
+}
+
+message Net_DataAccess_Lobby_DeleteUserReq {
+  string NetId = 1;//也是 IPAddress地址
+}
+message Net_DataAccess_Lobby_DeleteUserRet {
+  string GateCid = 1;//也是 IPAddress地址
+
+}

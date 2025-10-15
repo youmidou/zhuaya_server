@@ -1,0 +1,154 @@
+syntax = "proto3";
+package Pb;
+option go_package = "./pb";
+//房间角色信息
+message Base_Game_ZJH_UserInfo{
+  string UserId =1;
+  string NickName =2;
+  int64 Coins=3;//当前金币数
+  //bool IsHomeowner=4;//是否是房主
+  bool IsOffline =5;//是否离线
+
+  int32 ChairId =6;//椅子Id
+  bool IsKanPai =7;//是否看牌
+  repeated int32 Cards =8;//牌
+
+  int32 BettingNum =10;//押注数
+  int32 TotalBettingNum=11;//总押注数
+
+  int32 MaxScore =12;//最高分数
+  int32 MinScore =13;//最低分数
+}
+
+//场景信息
+message Base_Game_ZJH_RoomInfo{
+  //string RoomType =1;
+  int32 RoomId =2;//房间号
+  string HomeownerId =3;//房主userId
+  int32 RoomLevel =4;//房间等级0:初级;2:中级;3:高级;
+  int32  RoomState =5;//状态0:准备;1:开始;2:结算;
+
+  int32  ReadyCountdown=6;//准备倒计时
+  //CurrentServerTime Clock
+  repeated Base_Game_ZJH_UserInfo RoleInfos =7;
+  string CurrentOperateUserId=8; //当初操作用户
+
+  int32 WheelNum =10;//轮数:
+  int32 RoomTotalBettingNum=11;//房间总押注数
+  int32 RoomBettingChipList=12;//押注筹码列表 [10;50;100:200;500;1000;2000;4000;8000]
+
+  string NextOperatorId =13;//下一个操作者Id
+  int64 OperationTime =14;//操作时间 30秒倒计时
+}
+//金币更新
+message Net_Game_ZJH_GoldChangeRet{
+
+}
+//创建房间 Coins
+message Net_Game_ZJH_CreateRoomReq
+{
+     int32 RoomLevel = 1; //房间等级0:初级;2:中级;3:高级;
+}
+message Net_Game_ZJH_CreateRoomRet
+{
+  int32 Ret =1;//0:登录成功;1:凭据错误;2:重新链接失败;3:跨日;
+  int32 RoomId =2;
+}
+//加入房间
+message Net_Game_ZJH_JoinRoomReq
+{
+  int32 RoomNum = 1; //房间号
+}
+message Net_Game_ZJH_JoinRoomRet
+{
+  int32 RoomLevel = 1; //房间等级0:初级;2:中级;3:高级;
+}
+//离开房间
+message Net_Game_ZJH_LeaveReq
+{
+}
+message Net_Game_ZJH_LeaveRet
+{
+  int32 UserId = 1; //用户离开房间
+}
+
+//获取房间信息
+message Net_Game_ZJH_GetSceneRoomInfoReq
+{
+}
+message Net_Game_ZJH_GetSceneRoomInfoRet
+{
+  int32 Ret=1;//0:成功;1:失败;
+  Base_Game_ZJH_RoomInfo RoomInfo=2;//房间信息
+}
+//角色金币更新
+message Net_Game_ZJH_RoleGoldChangeRet
+{
+  int32 UserId = 1; //用户
+  int64 Coins =2;//更新当前金币
+}
+//准备
+message Net_Game_ZJH_ReadyReq{
+}
+message Net_Game_ZJH_ReadyRet{
+  int32 Req =1;//0:成功;1:失败;
+  string TargetUserId =2;//目标用户Id
+  bool TargetIsReady =3;//目标用户是否准备状态
+}
+//发牌
+message Net_Game_ZJH_FaPaiReq{
+}
+message Net_Game_ZJH_FaPaiRet{
+}
+//看牌
+message Net_Game_ZJH_KanPaiReq
+{
+}
+message Net_Game_ZJH_KanPaiRet
+{
+  int32 Ret =1;//0:成功;1:失败;
+  repeated int32 Cards =8;//牌
+}
+//比牌
+message Net_Game_ZJH_BiPaiReq{
+  string TargetUserId =1;//目标用户Id
+}
+message Net_Game_ZJH_BiPaiRet{
+  int32 Ret =1;//0:成功;1:失败;
+  bool IsWin =2;//是否赢
+  repeated int32 Cards =8;//如果输了显示自己的牌
+
+}
+//加注
+message Net_Game_ZJH_JiaZhuReq{
+  int32 BettingNum =1;//押注数
+}
+message Net_Game_ZJH_JiaZhuRet{
+  int32 Ret =1;//0:成功;1:失败;
+  string UserId =2;
+  int32 BettingNum =3;//押注数
+  int32 OwnTotalBettingNum=4;//自己总押注数
+  int32 RoomTotalBettingNum=5;//房间总押注数
+}
+//跟注
+message Net_Game_ZJH_GenZhuReq{
+}
+message Net_Game_ZJH_GenZhuRet{
+  int32 Ret =1;//0:成功;1:失败;
+  string UserId =2;
+  int32 BettingNum =3;//押注数
+  int32 OwnTotalBettingNum=4;//自己总押注数
+  int32 RoomTotalBettingNum=5;//房间总押注数
+}
+
+//下一个操作
+message Net_Game_ZJH_NextOperatorRet{
+  string NextOperatorId =10;//下一个操作者Id
+  int64 OperationTime =11;//操作时间 30秒倒计时
+
+}
+//离线状态
+message Net_Game_ZJH_OfflineRet{
+  string TargetUserId =2;//目标用户Id
+  bool TargetIsIsOffline =3;//目标用户是否离线 true:离线;false:在线;
+}

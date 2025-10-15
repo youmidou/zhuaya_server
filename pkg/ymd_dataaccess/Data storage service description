@@ -1,0 +1,15 @@
+数据存储访问说明
+author:yh 用于 大项目才这样做 吧数据库分出去
+规则:
+1:初始化;
+数据存储服务
+路由地址
+dbs.Cmd.DataAccess.Lobby.CreateUser  //数据库访问-大厅-创建用户
+dbs.Cmd.DataAccess.Lobby.DeleteUser
+dbs.Cmd.DataAccess.Lobby.InitUser
+dbs.Cmd.DataAccess.Lobby.SaveUser
+
+dbs.Cmd.DataAccess.Room.CreateRole
+dbs.Cmd.DataAccess.Room.DeleteRole
+dbs.Cmd.DataAccess.Room.InitRole
+dbs.Cmd.DataAccess.Room.SaveRole
